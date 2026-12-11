@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подарки коллегам на Новый год 🎁</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(180deg, #0a1a3f 0%, #14315e 60%, #1c4a7d 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        /* Кнопка возврата на главную */
+        .back {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #ffd740;
+            text-decoration: none;
+            font-size: 1.05em;
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 215, 64, 0.5);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.25);
+            transition: background 0.3s;
+        }
+
+        .back:hover { background: rgba(255, 215, 64, 0.2); }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 10px;
+        }
+
+        header h1 {
+            font-size: 2.4em;
+            color: #ffd740;
+            text-shadow: 0 0 20px rgba(255, 215, 64, 0.6);
+        }
+
+        header p {
+            margin-top: 10px;
+            font-style: italic;
+            color: #cfe4ff;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .budget h2 {
+            color: #69f0ae;
+            margin: 40px 0 20px;
+            border-bottom: 2px solid rgba(105, 240, 174, 0.3);
+            padding-bottom: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 22px;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .pic { font-size: 2.6em; text-align: center; }
+
+        .card h3 {
+            text-align: center;
+            color: #ffd740;
+            margin: 12px 0 8px;
+            font-size: 1.05em;
+        }
+
+        .card p {
+            font-size: 0.92em;
+            line-height: 1.5;
+            color: #e8f1ff;
+        }
+
+        .price {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            font-weight: bold;
+            color: #69f0ae;
+            font-size: 1.2em;
+        }
+
+        .lux .price { color: #ff8a80; }
+
+        .tips {
+            max-width: 700px;
+            margin: 50px auto 0;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px 30px;
+        }
+
+        .tips h2 { color: #ffd740; margin-bottom: 14px; }
+
+        .tips li {
+            margin: 10px 0 10px 20px;
+            line-height: 1.5;
+            color: #e8f1ff;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 0.85em;
+            color: #9fb8d8;
+            margin-top: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.7em; }
+            .back { position: static; display: inline-block; margin: 15px auto 0; }
+        }
+    </style>
+</head>
+<body>
+    <a class="back" href="index.html">← На главную</a>
+
+    <header>
+        <h1>🎁 Подарки коллегам на Новый год</h1>
+        <p>15 идей на любой бюджет — от милого комплимента до статусного подарка</p>
+    </header>
+
+    <main>
+        <!-- До 500 ₽ -->
+        <section class="budget">
+            <h2>🍬 До 500 ₽ — мило и недорого</h2>
+            <div class="grid">
+                <article class="card">
+                    <div class="pic">🕯️</div>
+                    <h3>Набор свечей «Символ года 2027»</h3>
+                    <p>Две ароматические свечи в стакане — шоколад и карамель. Уют без лишних трат.</p>
+                    <span class="price">≈ 283 ₽</span>
+                </article>
+                <article class="card">
+                    <div class="pic">🌡️</div>
+                    <h3>Термокружка Mallony с ситечком</h3>
+                    <p>180 мл, крышка-чашка на цепочке — компактный вариант для заварного чая на работе.</p>
+                    <span class="price">≈ 270 ₽</span>
+                </article>
+                <article class="card">
+                    <div class="pic">🍵</div>
+                    <h3>Чай Ahmad Tea в жестяной банке</h3>
+                    <p>English Breakfast в подарочной коробочке — универсальный беспроигрышный вариант.</p>
+                    <span class="price">≈ 385 ₽</span>
+                </article>
+                <article class="card">
+                    <div class="pic">☕</div>
+                    <h3>Кружка с крышкой и ложкой</h3>
+                    <p>Керамика 350 мл с новогодним декором «Ёлочные шары» — выглядит дороже своей цены.</p>
+                    <span class="price">≈ 395 ₽</span>
+                </article>
+                <article class="card">
+                    <div class="pic">🧦</div>
+                    <h3>Новогодние носки, 5 пар</h3>
+                    <p>Хлопковый набор со снеговиками и Дедом Морозом, размер 41–47. Отлично в повязку с бантом.</p>
+                    <span class="price">≈ 478 ₽</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- До 1500 ₽ -->
+        <section class="budget">
+            <h2>🎄 До 1500 ₽ — по-взрослому</h2>
+            <div class="grid">
+                <article class="card">
+                    <div class="pic">🌡️</div>
+                    <h3>Термокружка Мастер К, 400 мл</h3>
+                    <p>Нержавеющая сталь, держит тепло до 6 часов, клапан на одну кнопку.</p>
+                    <span class="price">≈ 620 ₽</span>
+                </article>
+                <article class="card">
+                    <div class="pic">🛋️</div>
+                    <h3>Флисовый плед «Василиса», 150×200</h3>
+                    <p>Мягкий плед в клетку — уюта дома в любой холодный вечер.</p>
+                    <span class="price">≈ 663 ₽</span>
+                </article>
+                <article class="card">
+                    <div class="pic">📔</div>
+                    <h3>Ежедневник Delucci на 2027 год</h3>
+                    <p>Датированный планер B5 в кожаной обложке с золотым срезом — солидный деловой подарок.</p>
+                    <span class="price">≈ 999 ₽</span>
+                </article>
+                <article class="card">
+                    <div class="pic">🍫</div>
+                    <h3>Шоколад ручной работы</h3>
+                    <p>Набор конфет с праздничной печатью — красивый съедобный комплимент команде.</p>
+                    <span class="price">≈ 1043 ₽</span>
+                </article>
+                <article class="card">
+                    <div class="pic">🔋</div>
+                    <h3>Power Bank Xiaomi 10000 мА·ч</h3>
+                    <p>Быстрая зарядка до 3 А, два порта USB-A и Type-C. Полезно почти каждому.</p>
+                    <span class="price">≈ 1267 ₽</span>
+                </article>
+                <article class="card">
+                    <div class="pic">🌲</div>
+                    <h3>Аромадиффузор «Хвойный Алтай»</h3>
+                    <p>100 мл с палочками — аромат леса в кабинете или дома, прямо в тему праздника.</p>
+                    <span class="price">≈ 1398 ₽</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Премиум -->
+        <section class="budget lux">
+            <h2>💎 Премиум — для особых людей</h2>
+            <div class="grid">
+                <article class="card">
+                    <div class="pic">☕</div>
+                    <h3>Термокружка Tefal Easy2Go, 500 мл</h3>
+                    <p>Герметичный клапан, тепло до 3 часов, можно мыть в посудомойке. Оценка 5 из 5.</p>
+                    <span class="price">≈ 1649 ₽</span>
+                </article>
+                <article class="card">
+                    <div class="pic">🎧</div>
+                    <h3>Наушники JBL Wave Flex</h3>
+                    <p>Беспроводные TWS с Bluetooth 5.2, рейтинг 4.8. Универсальный премиум-подарок.</p>
+                    <span class="price">≈ 3799 ₽</span>
+                </article>
+                <article class="card">
+                    <div class="pic">🔊</div>
+                    <h3>Яндекс Станция Лайт 2</h3>
+                    <p>Умная колонка с часами и Алисой, рейтинг 4.9. Подарок, которым пользуются каждый день.</p>
+                    <span class="price">≈ 5490 ₽</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Советы -->
+        <section class="tips">
+            <h2>💡 Как выбрать подарок коллеге</h2>
+            <ul>
+                <li>Учитывайте пол и интересы, но избегайте слишком личного — одежда и парфюм лучше не дарить в команде.</li>
+                <li>Полезные подарки (термокружка, ежедневник) обычно заезжают лучше декоративных.</li>
+                <li>Для руководителя — что-то статусное из премиум-раздела; для одногруппников по проекту — из «до 500 ₽».</li>
+                <li>Дарите одинаково ценные подарки всем в отделе — так никто не почувствует себя обделённым.</li>
+            </ul>
+        </section>
+
+        <p class="note">Цены ориентировочные, на декабрь 2026 года — перед покупкой сверьте актуальную стоимость в магазине.</p>
+    </main>
+
+    <footer>
+        <p>❄️ С наступающим 2027 годом! ❄️</p>
+    </footer>
+</body>
+</html>
