@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Праздничный вечер — Party Checklist</title>
+<style>
+  :root {
+    --bg: #1b1230;
+    --card: #2a1d4a;
+    --accent: #ffb347;
+    --accent2: #ff6fa5;
+    --text: #f5efff;
+    --muted: #c9bce8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(160deg, #1b1230 0%, #2d1b4e 55%, #45215c 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 16px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 36px; }
+  header h1 {
+    font-size: 2.4rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 1px;
+  }
+  header p { color: var(--muted); margin-top: 8px; font-size: 1.05rem; }
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 26px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.35);
+    border: 1px solid rgba(255,179,71,.15);
+  }
+  .card h2 {
+    color: var(--accent);
+    font-size: 1.35rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .info-item {
+    background: rgba(255,255,255,.06);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .info-item .label { color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .6px; }
+  .info-item .value { font-size: 1.1rem; margin-top: 4px; font-weight: 600; }
+  .info-item .value.editable { cursor: pointer; border-bottom: 1px dashed var(--accent); }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    color: var(--muted);
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+  }
+  td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+  td.time { color: var(--accent2); font-weight: 600; white-space: nowrap; width: 110px; }
+  .rules li, ul.rules {
+    list-style: none;
+  }
+  .rules li {
+    padding: 9px 0 9px 34px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .rules li:hover { background: rgba(255,255,255,.04); }
+  .rules li::before {
+    content: "";
+    position: absolute;
+    left: 6px; top: 12px;
+    width: 18px; height: 18px;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+  }
+  .rules li.done { color: var(--muted); text-decoration: line-through; }
+  .rules li.done::before {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .rules li.done::after {
+    content: "\2713";
+    position: absolute;
+    left: 9px; top: 10px;
+    color: #1b1230;
+    font-weight: bold;
+    font-size: 13px;
+  }
+  form { display: grid; gap: 14px; }
+  label { color: var(--muted); font-size: .88rem; }
+  input[type="text"], textarea {
+    width: 100%;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: var(--text);
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border .2s;
+  }
+  input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 90px; resize: vertical; }
+  button {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #1b1230;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, opacity .15s;
+  }
+  button:hover { transform: translateY(-2px); }
+  .form-note { color: var(--muted); font-size: .85rem; }
+  #wishesList { margin-top: 10px; }
+  #wishesList .wish {
+    background: rgba(255,255,255,.06);
+    border-left: 3px solid var(--accent2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    font-size: .95rem;
+  }
+  #wishesList .wish b { color: var(--accent); }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 20px; }
+  @media (max-width: 560px) {
+    header h1 { font-size: 1.7rem; }
+    .card { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>&#127881; Новогодний пати</h1>
+    <p>Чек-лист вечера: дата, программа, дресс-код и Secret Santa</p>
+  </header>
+
+  <!-- Блок 1: дата, время, место -->
+  <section class="card">
+    <h2>&#128197; Когда и где</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="label">Дата</div>
+        <div class="value" contenteditable="true" spellcheck="false">19 декабря 2026, суббота</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Время</div>
+        <div class="value" contenteditable="true" spellcheck="false">18:00 — 23:00</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Место</div>
+        <div class="value" contenteditable="true" spellcheck="false">Квартира Ани, ул. Примерная 10</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Собраться / принести</div>
+        <div class="value" contenteditable="true" spellcheck="false">Каждый берёт напиток или закуску</div>
+      </div>
+    </div>
+    <p class="form-note" style="margin-top:12px">&#9998; Все поля редактируются — просто кликните и впишите своё.</p>
+  </section>
+
+  <!-- Блок 2: тайминг -->
+  <section class="card">
+    <h2>&#9200; Тайминг вечера</h2>
+    <table>
+      <tr><th>Время</th><th>Активность</th></tr>
+      <tr><td class="time">18:00 – 18:30</td><td>Сбор гостей, встречаем опоздавших салатом</td></tr>
+      <tr><td class="time">18:30 – 19:30</td><td>Ужин и застольные тосты</td></tr>
+      <tr><td class="time">19:30 – 20:00</td><td>Тёплые посиделки: блиц-викторина «Как хорошо мы друг друга знаем»</td></tr>
+      <tr><td class="time">20:00 – 20:45</td><td>Обмен подарками — Secret Santa</td></tr>
+      <tr><td class="time">20:45 – 21:30</td><td>Настолки и караоке</td></tr>
+      <tr><td class="time">21:30 – 22:30</td><td>Танцы и свободное общение</td></tr>
+      <tr><td class="time">22:30 – 23:00</td><td>Финал: общее фото, подведение итогов, прощание</td></tr>
+    </table>
+  </section>
+
+  <!-- Блок 3: дресс-код и правила -->
+  <section class="card">
+    <h2>&#128085; Дресс-код и правила Secret Santa</h2>
+    <h3 style="color:var(--accent2); margin-bottom:8px; font-size:1.05rem;">Дресс-код</h3>
+    <ul class="rules">
+      <li>Тема вечера: «Праздничный шик» — нарядно, но удобно</li>
+      <li>Приветствуются: блёстки, бархат, красный / зелёный / золотой</li>
+      <li>Запасные тапочки обязательно — обувь снимаем на входе</li>
+    </ul>
+    <h3 style="color:var(--accent2); margin:18px 0 8px; font-size:1.05rem;">Правила Secret Santa</h3>
+    <ul class="rules">
+      <li>Жеребьёвка проводится заранее — каждый тянет имя тайно</li>
+      <li>Бюджет подарка: до 1 000 &#8381;</li>
+      <li>Подарок должен соответствовать анкете получателя (ниже)</li>
+      <li>Никто не рассказывает, кого вытянул, — до момента вручения</li>
+      <li>Подарки подписываем только именем Деда Мороза</li>
+      <li>Вручение: по очереди угадываем, кто чей Санта, потом вскрываем</li>
+    </ul>
+  </section>
+
+  <!-- Блок 4: анкета -->
+  <section class="card">
+    <h2>&#127873; Анкета пожеланий для Secret Santa</h2>
+    <form id="wishForm">
+      <div>
+        <label for="name">Имя</label>
+        <input type="text" id="name" required placeholder="Как тебя зовут">
+      </div>
+      <div>
+        <label for="hobby">Увлечения и интересы</label>
+        <input type="text" id="hobby" placeholder="Например: настолки, кофе, аниме, спорт">
+      </div>
+      <div>
+        <label for="want">Что хочешь в подарок</label>
+        <textarea id="want" placeholder="Опиши 2–3 варианта подарка, чтобы Санте было проще"></textarea>
+      </div>
+      <div>
+        <label for="avoid">Чего точно НЕ надо</label>
+        <input type="text" id="avoid" placeholder="Например: свечи, носки, сладкое">
+      </div>
+      <div>
+        <label for="size">Размер / параметры (если актуально)</label>
+        <input type="text" id="size" placeholder="Одежда, обувь — по желанию">
+      </div>
+      <button type="submit">Отправить анкету &#127880;</button>
+      <p class="form-note">Анкета сохраняется прямо на странице — перешлите её каждому гостю или соберите ответы в общий чат.</p>
+    </form>
+    <div id="wishesList"></div>
+  </section>
+
+  <footer>С праздником! &#127876; Страница работает офлайн, данные хранятся в браузере.</footer>
+</div>
+
+<script>
+  // Сохранение анкет в localStorage
+  const KEY = "party_wishes";
+  let wishes = JSON.parse(localStorage.getItem(KEY) || "[]");
+
+  function render() {
+    const box = document.getElementById("wishesList");
+    if (!wishes.length) { box.innerHTML = ""; return; }
+    box.innerHTML = "<p class='form-note' style='margin-top:16px'>Уже заполнили:</p>" +
+      wishes.map(w =>
+        "<div class='wish'><b>" + esc(w.name) + "</b> — любит: " + esc(w.hobby) +
+        "<br>Хочет: " + esc(w.want) +
+        (w.avoid ? "<br>Не надо: " + esc(w.avoid) : "") +
+        (w.size ? "<br>Размер: " + esc(w.size) : "") + "</div>"
+      ).join("");
+  }
+  function esc(s) { const d = document.createElement("div"); d.textContent = s || "—"; return d.innerHTML; }
+
+  document.getElementById("wishForm").addEventListener("submit", e => {
+    e.preventDefault();
+    wishes.push({
+      name: document.getElementById("name").value.trim(),
+      hobby: document.getElementById("hobby").value.trim(),
+      want: document.getElementById("want").value.trim(),
+      avoid: document.getElementById("avoid").value.trim(),
+      size: document.getElementById("size").value.trim()
+    });
+    localStorage.setItem(KEY, JSON.stringify(wishes));
+    e.target.reset();
+    render();
+  });
+  render();
+
+  // Чек-боксы правил
+  document.querySelectorAll(".rules li").forEach(li => {
+    li.addEventListener("click", () => li.classList.toggle("done"));
+  });
+</script>
+</body>
+</html>
