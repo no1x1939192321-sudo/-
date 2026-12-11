@@ -1,0 +1,159 @@
+/* ================================================== */
+/*  styles.css — единый стиль сайта «Подготовка к НГ»  */
+/* ================================================== */
+
+/* Общие настройки */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #2c3e50, #4ca1af);
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* ---------- Шапка ---------- */
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-bottom: 3px solid #f1c40f;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Меню ---------- */
+nav {
+  margin-top: 1rem;
+}
+
+nav a {
+  color: #f1c40f;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 10px;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ffeaa7;
+}
+
+/* Выделение текущей страницы: добавь class="active" на нужную ссылку */
+nav a.active {
+  border-bottom: 2px solid #e74c3c;
+}
+
+/* ---------- Контент ---------- */
+main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h2 {
+  color: #f1c40f;
+  border-bottom: 2px solid rgba(241, 196, 15, 0.4);
+  padding-bottom: 0.3rem;
+}
+
+/* Карточки — блоки с информацией */
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Списки внутри карточек */
+.card ul,
+.card ol {
+  line-height: 1.8;
+}
+
+/* Таблицы — например, для тайминга праздника */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+table th,
+table td {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-align: left;
+}
+
+table th {
+  background: rgba(241, 196, 15, 0.25);
+  color: #fff;
+}
+
+/* Картинки и предпросмотр товаров */
+.card img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* ---------- Таймер ---------- */
+#timer {
+  font-size: 2.2rem;
+  color: #e74c3c;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-block;
+  background: #e74c3c;
+  color: #fff;
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #c0392b;
+}
+
+/* ---------- Подвал ---------- */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  opacity: 0.8;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Адаптив для телефонов ---------- */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  nav a {
+    display: block;
+    margin: 8px 0;
+  }
+
+  #timer {
+    font-size: 1.6rem;
+  }
+}
